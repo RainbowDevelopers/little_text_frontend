@@ -190,6 +190,37 @@ h3 {
   display: inline-block;
 }
 
+.logo-highlight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(1.4);
+  -webkit-mask-image: linear-gradient(110deg, transparent 0%, #000 43%, #000 57%, transparent 100%);
+  mask-image: linear-gradient(110deg, transparent 0%, #000 43%, #000 57%, transparent 100%);
+  -webkit-mask-size: 220% 100%;
+  mask-size: 220% 100%;
+  animation: logo-spotlight-sweep 3.5s linear infinite;
+}
+
+@keyframes logo-spotlight-sweep {
+  from {
+    -webkit-mask-position: -120% 0;
+    mask-position: -120% 0;
+  }
+  to {
+    -webkit-mask-position: 120% 0;
+    mask-position: 120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-highlight {
+    animation: none;
+  }
+}
+
 /* Hide scrollbar for carousel */
 .scrollbar-hide {
   -ms-overflow-style: none;

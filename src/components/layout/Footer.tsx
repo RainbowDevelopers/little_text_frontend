@@ -34,7 +34,7 @@ export default function Footer() {
                 href="/"
                 className="inline-block hover:opacity-90 transition-opacity w-56"
               >
-                <Logo withSpotlight />
+                <Logo withSpotlight themeVariant="dark" />
               </Link>
               <p className="mt-6 text-base md:text-lg text-gray-400 leading-relaxed">
                 Stories worth reading. Thoughtful content delivered with clarity
