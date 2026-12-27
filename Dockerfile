@@ -17,6 +17,7 @@ ENV NODE_ENV=production
 
 COPY --from=build /app/package*.json ./
 RUN npm install --omit=dev
+COPY --from=build /app/next.config.mjs ./next.config.mjs
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
 
