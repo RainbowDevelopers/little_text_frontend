@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Container from '@/components/layout/Container';
 import AudioCard from '@/components/media/AudioCard';
@@ -142,10 +143,12 @@ export default function PodcastsPage() {
                 <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
                   {podcasts[0].bannerImage && (
                     <>
-                      <img
+                      <Image
                         src={podcasts[0].bannerImage}
                         alt={podcasts[0].title}
-                        className="absolute inset-0 w-full h-full object-cover"
+                        fill
+                        sizes="100vw"
+                        className="object-cover"
                       />
                       
                       {/* Gradient Overlay */}

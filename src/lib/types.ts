@@ -40,6 +40,23 @@ export interface Tag {
 }
 
 // Backend data structures
+export interface BackendAuthorReference {
+  _id?: string;
+  firstname?: string;
+  lastname?: string;
+  email?: string;
+  avatar?: string;
+  bio?: string;
+}
+
+export interface BackendCategoryReference {
+  _id: string;
+  category_name: string;
+  description?: string;
+}
+
+type BackendReference<T> = T | string | null;
+
 export interface BackendBlogPost {
   _id: string;
   title: string;
@@ -47,8 +64,8 @@ export interface BackendBlogPost {
   content: string;
   banner_image?: string;
   additional_images?: string[];
-  category_id?: any;
-  author?: any;
+  category_id?: BackendReference<BackendCategoryReference>;
+  author?: BackendReference<BackendAuthorReference>;
   status: 'PUBLISHED' | 'DRAFT';
   is_deleted: boolean;
   createdAt: string;
@@ -72,8 +89,8 @@ export interface BackendPodcast {
   description: string;
   audio_file: string;
   banner_image?: string;
-  category_id?: any;
-  author?: any;
+  category_id?: BackendReference<BackendCategoryReference>;
+  author?: BackendReference<BackendAuthorReference>;
   duration?: number;
   status: 'PUBLISHED' | 'DRAFT';
   is_deleted: boolean;
@@ -89,8 +106,8 @@ export interface BackendVideo {
   youtube_url: string;
   video_thumbnail?: string;
   banner_image?: string;
-  category_id?: any;
-  author?: any;
+  category_id?: BackendReference<BackendCategoryReference>;
+  author?: BackendReference<BackendAuthorReference>;
   duration?: number;
   status: 'PUBLISHED' | 'DRAFT';
   is_deleted: boolean;

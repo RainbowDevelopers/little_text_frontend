@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Container from '@/components/layout/Container';
 import VideoCard from '@/components/media/VideoCard';
@@ -9,10 +10,9 @@ import { Video, Play, Eye, Film } from 'lucide-react';
 import { videosAPI } from '@/lib/api';
 import { Video as VideoType } from '@/lib/types';
 
-// Helper function to format duration from seconds to MM:SS format
 function formatDuration(seconds?: number): string | undefined {
   if (!seconds || seconds <= 0) return undefined;
-  
+
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
   return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
@@ -122,10 +122,12 @@ export default function VideosPage() {
               >
                 {/* Background Image */}
                 <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
-                  <img
+                  <Image
                     src={videos[0].thumbnailUrl}
                     alt={videos[0].title}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
                   />
                   
                   {/* Gradient Overlay */}

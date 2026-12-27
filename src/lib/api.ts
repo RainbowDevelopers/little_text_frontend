@@ -56,6 +56,9 @@ export async function fetchAPI<T>(
  * Transform backend blog post to frontend Post type
  */
 function transformBlogPost(backendPost: BackendBlogPost): Post {
+  const author = typeof backendPost.author === 'object' ? backendPost.author : null;
+  const category = typeof backendPost.category_id === 'object' ? backendPost.category_id : null;
+
   // Generate a proper slug from title, removing special characters
   const generateSlug = (title: string) => {
     return title
@@ -76,19 +79,19 @@ function transformBlogPost(backendPost: BackendBlogPost): Post {
     bannerImage: backendPost.banner_image,
     additionalImages: backendPost.additional_images || [],
     author: {
-      id: backendPost.author?._id || backendPost.author || 'admin',
-      name: backendPost.author?.firstname 
-        ? `${backendPost.author.firstname} ${backendPost.author.lastname || ''}`.trim()
+      id: author?._id || (typeof backendPost.author === 'string' ? backendPost.author : 'admin'),
+      name: author?.firstname
+        ? `${author.firstname} ${author.lastname || ''}`.trim()
         : 'Admin',
-      email: backendPost.author?.email || '',
-      avatar: backendPost.author?.avatar,
-      bio: backendPost.author?.bio,
+      email: author?.email || '',
+      avatar: author?.avatar,
+      bio: author?.bio,
     },
-    category: backendPost.category_id ? {
-      id: backendPost.category_id._id,
-      name: backendPost.category_id.category_name,
-      slug: backendPost.category_id.category_name.toLowerCase().replace(/\s+/g, '-'),
-      description: backendPost.category_id.description,
+    category: category ? {
+      id: category._id,
+      name: category.category_name,
+      slug: category.category_name.toLowerCase().replace(/\s+/g, '-'),
+      description: category.description,
     } : undefined,
     publishedAt: backendPost.createdAt,
     updatedAt: backendPost.updatedAt,
@@ -197,7 +200,10 @@ export const postsAPI = {
       }>(`/blog?limit=${limit + 1}`);
       
       return response.data.data
-        .filter(p => p._id !== postId && p.category_id?._id === post.category.id)
+        .filter(p => p._id !== postId &&
+          typeof p.category_id === 'object' &&
+          p.category_id !== null &&
+          p.category_id._id === post.category?.id)
         .slice(0, limit)
         .map(transformBlogPost);
     } catch (error) {
@@ -257,6 +263,9 @@ export const contactAPI = {
  * Transform backend podcast to frontend Podcast type
  */
 function transformPodcast(backendPodcast: BackendPodcast): Podcast {
+  const author = typeof backendPodcast.author === 'object' ? backendPodcast.author : null;
+  const category = typeof backendPodcast.category_id === 'object' ? backendPodcast.category_id : null;
+
   const generateSlug = (title: string) => {
     return title
       .toLowerCase()
@@ -274,19 +283,19 @@ function transformPodcast(backendPodcast: BackendPodcast): Podcast {
     audioUrl: backendPodcast.audio_file,
     bannerImage: backendPodcast.banner_image,
     author: {
-      id: backendPodcast.author?._id || backendPodcast.author,
-      name: backendPodcast.author?.firstname 
-        ? `${backendPodcast.author.firstname} ${backendPodcast.author.lastname || ''}`.trim()
+      id: author?._id || (typeof backendPodcast.author === 'string' ? backendPodcast.author : 'admin'),
+      name: author?.firstname
+        ? `${author.firstname} ${author.lastname || ''}`.trim()
         : 'Admin',
-      email: backendPodcast.author?.email || '',
-      avatar: backendPodcast.author?.avatar,
-      bio: backendPodcast.author?.bio,
+      email: author?.email || '',
+      avatar: author?.avatar,
+      bio: author?.bio,
     },
-    category: backendPodcast.category_id ? {
-      id: backendPodcast.category_id._id,
-      name: backendPodcast.category_id.category_name,
-      slug: backendPodcast.category_id.category_name.toLowerCase().replace(/\s+/g, '-'),
-      description: backendPodcast.category_id.description,
+    category: category ? {
+      id: category._id,
+      name: category.category_name,
+      slug: category.category_name.toLowerCase().replace(/\s+/g, '-'),
+      description: category.description,
     } : undefined,
     duration: backendPodcast.duration,
     publishedAt: backendPodcast.createdAt,
@@ -349,6 +358,9 @@ export const podcastsAPI = {
  * Transform backend video to frontend Video type
  */
 function transformVideo(backendVideo: BackendVideo): Video {
+  const author = typeof backendVideo.author === 'object' ? backendVideo.author : null;
+  const category = typeof backendVideo.category_id === 'object' ? backendVideo.category_id : null;
+
   const generateSlug = (title: string) => {
     return title
       .toLowerCase()
@@ -366,19 +378,19 @@ function transformVideo(backendVideo: BackendVideo): Video {
     videoUrl: backendVideo.youtube_url,
     thumbnailUrl: backendVideo.banner_image,
     author: {
-      id: backendVideo.author?._id || backendVideo.author,
-      name: backendVideo.author?.firstname 
-        ? `${backendVideo.author.firstname} ${backendVideo.author.lastname || ''}`.trim()
+      id: author?._id || (typeof backendVideo.author === 'string' ? backendVideo.author : 'admin'),
+      name: author?.firstname
+        ? `${author.firstname} ${author.lastname || ''}`.trim()
         : 'Admin',
-      email: backendVideo.author?.email || '',
-      avatar: backendVideo.author?.avatar,
-      bio: backendVideo.author?.bio,
+      email: author?.email || '',
+      avatar: author?.avatar,
+      bio: author?.bio,
     },
-    category: backendVideo.category_id ? {
-      id: backendVideo.category_id._id,
-      name: backendVideo.category_id.category_name,
-      slug: backendVideo.category_id.category_name.toLowerCase().replace(/\s+/g, '-'),
-      description: backendVideo.category_id.description,
+    category: category ? {
+      id: category._id,
+      name: category.category_name,
+      slug: category.category_name.toLowerCase().replace(/\s+/g, '-'),
+      description: category.description,
     } : undefined,
     duration: backendVideo.duration,
     publishedAt: backendVideo.createdAt,

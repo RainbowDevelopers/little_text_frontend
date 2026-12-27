@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Video, Headphones, Play, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Container from '@/components/layout/Container';
@@ -12,15 +13,6 @@ import AudioCard from '@/components/media/AudioCard';
 import VideoCard from '@/components/media/VideoCard';
 import { Post, Podcast, Video as VideoType } from '@/lib/types';
 import { postsAPI, podcastsAPI, videosAPI } from '@/lib/api';
-
-// Helper function to format duration from seconds to MM:SS format
-function formatDuration(seconds?: number): string | undefined {
-  if (!seconds || seconds <= 0) return undefined;
-  
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
-  return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
-}
 
 // Define the categories in the order they should appear
 const ORDERED_CATEGORIES = [
@@ -132,7 +124,7 @@ export default function HomePage() {
                 className="inline-block mb-6"
               >
                 <span className="px-4 py-2 bg-black dark:bg-white text-white dark:text-black text-sm font-semibold uppercase tracking-wider rounded-full">
-                  Welcome to LittleText
+                  Welcome to ModCrew
                 </span>
               </motion.div>
 
@@ -316,10 +308,12 @@ export default function HomePage() {
                   <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
                     {podcasts[0].bannerImage && (
                       <>
-                        <img
+                        <Image
                           src={podcasts[0].bannerImage}
                           alt={podcasts[0].title}
-                          className="absolute inset-0 w-full h-full object-cover"
+                          fill
+                          sizes="100vw"
+                          className="object-cover"
                         />
                         
                         {/* Gradient Overlay */}
@@ -465,10 +459,12 @@ export default function HomePage() {
                     >
                       {/* Background Image */}
                       <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
-                        <img
+                        <Image
                           src={videos[0].thumbnailUrl}
                           alt={videos[0].title}
-                          className="absolute inset-0 w-full h-full object-cover"
+                          fill
+                          sizes="100vw"
+                          className="object-cover"
                         />
                         
                         {/* Gradient Overlay */}
