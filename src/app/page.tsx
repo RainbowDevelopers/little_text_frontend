@@ -1,5 +1,6 @@
 'use client';
 
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -9,6 +10,7 @@ import Container from '@/components/layout/Container';
 import Button from '@/components/ui/Button';
 import CategoryCarousel from '@/components/blog/CategoryCarousel';
 import FeaturedHero from '@/components/blog/FeaturedHero';
+import WelcomeHero from '@/components/home/WelcomeHero';
 import AudioCard from '@/components/media/AudioCard';
 import VideoCard from '@/components/media/VideoCard';
 import { Post, Podcast, Video as VideoType } from '@/lib/types';
@@ -102,74 +104,24 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Featured Posts Hero Section */}
+      {/* Welcome text over the banner set in the admin */}
+      <WelcomeHero />
+
+      {/* Featured Posts Carousel */}
       {!loading && featuredPosts.length > 0 && (
         <FeaturedHero posts={featuredPosts} />
       )}
 
-      {/* Fallback Hero if no featured posts */}
-      {!loading && featuredPosts.length === 0 && (
-        <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:from-black dark:via-gray-900 dark:to-black py-12 md:py-16 lg:py-20">
-          <Container>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-5xl mx-auto text-center"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-block mb-6"
-              >
-                <span className="px-4 py-2 bg-black dark:bg-white text-white dark:text-black text-sm font-semibold uppercase tracking-wider rounded-full">
-                  Welcome to ModCrew
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="text-3xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white leading-tight mb-6"
-              >
-                Discover Stories That Matter
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8"
-              >
-                Thoughtful content delivered with clarity and purpose
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                className="text-sm text-gray-500 dark:text-gray-500 italic"
-              >
-                Note: No featured posts yet. Admin can feature posts to create a hero carousel.
-              </motion.p>
-            </motion.div>
-          </Container>
-        </section>
-      )}
-
       {/* Loading State */}
       {loading && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="text-center py-16"
             >
-              <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-black dark:border-white"></div>
-              <p className="mt-6 text-gray-600 dark:text-gray-400 text-lg">Loading articles...</p>
+              <LogoLoader label="Loading articles..." />
             </motion.div>
           </Container>
         </section>
@@ -177,7 +129,7 @@ export default function HomePage() {
 
       {/* Error State */}
       {error && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -199,8 +151,8 @@ export default function HomePage() {
         if (posts.length === 0) return null;
 
         const bgClass = categoryIndex % 2 === 0 
-          ? 'bg-white dark:bg-black' 
-          : 'bg-gray-50 dark:bg-gray-900';
+          ? 'bg-white dark:bg-transparent' 
+          : 'bg-gray-50 dark:bg-transparent';
 
         return (
           <section
@@ -218,7 +170,7 @@ export default function HomePage() {
                   className="flex items-center justify-between"
                 >
                   <div>
-                    <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-2">
+                    <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-2">
                       {category.name}
                     </h2>
                     <p className="text-base md:text-lg text-gray-600 dark:text-gray-400">
@@ -261,7 +213,7 @@ export default function HomePage() {
 
       {/* Podcasts Section */}
       {!loading && podcasts.length > 0 && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -274,7 +226,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Headphones className="w-10 h-10 text-black dark:text-white" />
-                    <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white">
+                    <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white">
                       Latest Podcasts
                     </h2>
                   </div>
@@ -299,13 +251,11 @@ export default function HomePage() {
                 className="mb-12"
               >
                 <motion.div
-                  whileHover={{ scale: 1.01 }}
-                  transition={{ duration: 0.3 }}
                   className="relative overflow-hidden rounded-2xl cursor-pointer group"
                   onClick={() => window.location.href = `/podcasts/${podcasts[0].slug}`}
                 >
                   {/* Background Image */}
-                  <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
+                  <div className="media-banner">
                     {podcasts[0].bannerImage && (
                       <>
                         <Image
@@ -333,7 +283,7 @@ export default function HomePage() {
                     </div>
 
                     {/* Content */}
-                    <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                    <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-10">
                       <div className="flex items-center gap-3 mb-4">
                         <Headphones className="w-6 h-6 md:w-8 md:h-8 text-white" />
                         <span className="px-3 py-1 bg-white/90 dark:bg-white text-black text-xs md:text-sm font-bold uppercase tracking-wider rounded-full">
@@ -346,7 +296,7 @@ export default function HomePage() {
                         )}
                       </div>
                       
-                      <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 max-w-4xl group-hover:text-gray-100 transition-colors">
+                      <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 line-clamp-3 max-w-4xl group-hover:text-gray-100 transition-colors">
                         {podcasts[0].title}
                       </h3>
                       
@@ -377,9 +327,9 @@ export default function HomePage() {
                 {podcasts.slice(1, 4).map((podcast, index) => (
                   <motion.div
                     key={podcast.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-50px' }}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
                     <AudioCard
@@ -412,7 +362,7 @@ export default function HomePage() {
 
       {/* Videos Section */}
       {!loading && (
-        <section className="py-16 md:py-24 bg-gray-50 dark:bg-gray-900">
+        <section className="py-16 md:py-24 bg-gray-50 dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -425,7 +375,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex items-center gap-3 mb-4">
                     <Video className="w-10 h-10 text-black dark:text-white" />
-                    <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white">
+                    <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white">
                       Latest Videos
                     </h2>
                   </div>
@@ -452,13 +402,11 @@ export default function HomePage() {
                     className="mb-12"
                   >
                     <motion.div
-                      whileHover={{ scale: 1.01 }}
-                      transition={{ duration: 0.3 }}
                       className="relative overflow-hidden rounded-2xl cursor-pointer group"
                       onClick={() => window.location.href = `/videos/${videos[0].id}`}
                     >
                       {/* Background Image */}
-                      <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
+                      <div className="media-banner">
                         <Image
                           src={videos[0].thumbnailUrl}
                           alt={videos[0].title}
@@ -478,7 +426,7 @@ export default function HomePage() {
                         </div>
 
                         {/* Content */}
-                        <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                        <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-10">
                           <div className="flex items-center gap-3 mb-4">
                             <Video className="w-6 h-6 md:w-8 md:h-8 text-white" />
                             <span className="px-3 py-1 bg-white/90 dark:bg-white text-black text-xs md:text-sm font-bold uppercase tracking-wider rounded-full">
@@ -491,7 +439,7 @@ export default function HomePage() {
                             )}
                           </div>
                           
-                          <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 max-w-4xl group-hover:text-gray-100 transition-colors">
+                          <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 line-clamp-3 max-w-4xl group-hover:text-gray-100 transition-colors">
                             {videos[0].title}
                           </h3>
                           
@@ -518,9 +466,9 @@ export default function HomePage() {
                     {videos.slice(1, 4).map((video, index) => (
                       <motion.div
                         key={video.id}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-50px' }}
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 1 }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: index * 0.1 }}
                       >
                         <VideoCard

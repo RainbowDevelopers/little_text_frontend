@@ -1,5 +1,6 @@
 'use client';
      
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -116,8 +117,7 @@ export default function PodcastDetailPage() {
       <div className="py-24">
         <Container>
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-black dark:border-white"></div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading podcast...</p>
+            <LogoLoader label="Loading podcast..." />
           </div>
         </Container>
       </div>
@@ -150,7 +150,7 @@ export default function PodcastDetailPage() {
   }
 
   return (
-    <article className="bg-white dark:bg-black">
+    <article className="bg-white dark:bg-transparent">
       {/* Back Link */}
       <div className="pt-12 pb-8">
         <Container>
@@ -231,7 +231,7 @@ export default function PodcastDetailPage() {
                 {/* Play/Pause Button */}
                 <button
                   onClick={togglePlay}
-                  className="flex items-center justify-center w-16 h-16 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-90 
+                  className="btn-glass btn-glass-active flex items-center justify-center w-16 h-16 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-90 
 transition-all hover:scale-105 shadow-lg flex-shrink-0"
                   aria-label={isPlaying ? 'Pause' : 'Play'}
                 >

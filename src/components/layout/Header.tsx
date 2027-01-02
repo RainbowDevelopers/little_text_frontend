@@ -44,9 +44,9 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled
-          ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 shadow-sm'
-          : 'bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700'
+        'glass site-header border-b',
+        isScrolled && 'shadow-sm',
+        isMobileMenuOpen && 'site-header-open'
       )}
     >
       <Container>
@@ -88,8 +88,9 @@ export default function Header() {
             <ThemeToggle />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+              className="flex h-11 w-11 items-center justify-center text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -103,7 +104,7 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 animate-fadeIn">
+        <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/5 dark:border-white/10">
           <Container>
             <nav className="py-4 flex flex-col gap-4">
               {navLinks.map((link) => {

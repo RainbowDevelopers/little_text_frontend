@@ -3,16 +3,17 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
+import LogoTrace from './LogoTrace';
 
 interface LogoProps {
   className?: string;
-  withSpotlight?: boolean;
+  animated?: boolean;
   themeVariant?: 'system' | 'light' | 'dark';
 }
 
 export default function Logo({
   className = '',
-  withSpotlight = false,
+  animated = false,
   themeVariant = 'system',
 }: LogoProps) {
   const { resolvedTheme } = useTheme();
@@ -34,18 +35,10 @@ export default function Logo({
         width={8526}
         height={1696}
         className="block h-auto w-full"
-        priority={!withSpotlight}
+        sizes="320px"
+        priority
       />
-      {withSpotlight && (
-        <Image
-          src={logoSrc}
-          alt=""
-          aria-hidden="true"
-          width={8526}
-          height={1696}
-          className="logo-highlight"
-        />
-      )}
+      {animated && <LogoTrace />}
     </div>
   );
 }

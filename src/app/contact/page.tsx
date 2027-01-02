@@ -25,8 +25,8 @@ const contactMethods = [
   {
     icon: Mail,
     title: 'Email',
-    description: 'hello@littletext.com',
-    link: 'mailto:hello@littletext.com',
+    description: 'contact@modballrun.in',
+    link: 'mailto:contact@modballrun.in',
   },
   {
     icon: Clock,
@@ -98,7 +98,7 @@ export default function ContactPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:from-black dark:via-gray-900 dark:to-black py-20 md:py-32">
+      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:bg-none py-20 md:py-32">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -121,7 +121,7 @@ export default function ContactPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
             >
               Let's Talk
             </motion.h1>
@@ -140,7 +140,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Methods */}
-      <section className="py-16 md:py-24 bg-white dark:bg-black">
+      <section className="py-16 md:py-24 bg-white dark:bg-transparent">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactMethods.map((method, index) => {
@@ -177,7 +177,7 @@ export default function ContactPage() {
       </section>
 
       {/* Reasons to Contact */}
-      <section className="py-16 md:py-24 bg-gray-50 dark:bg-gray-900">
+      <section className="py-16 md:py-24 bg-gray-50 dark:bg-transparent">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -186,7 +186,7 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12 md:mb-16"
           >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
               How Can We Help?
             </h2>
             <p className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -225,7 +225,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form Section */}
-      <section className="py-16 md:py-24 bg-white dark:bg-black">
+      <section className="py-16 md:py-24 bg-white dark:bg-transparent">
         <Container>
           <div className="max-w-3xl mx-auto">
             <motion.div
@@ -235,7 +235,7 @@ export default function ContactPage() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
                 Send Us a Message
               </h2>
               <p className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-400">

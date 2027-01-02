@@ -1,5 +1,6 @@
 'use client';
 
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -44,10 +45,9 @@ export default function VideoDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-transparent">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-black dark:border-white"></div>
-          <p className="mt-6 text-gray-600 dark:text-gray-400 text-lg">Loading video...</p>
+          <LogoLoader label="Loading video..." />
         </div>
       </div>
     );
@@ -55,7 +55,7 @@ export default function VideoDetailPage() {
 
   if (error || !video) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-transparent">
         <Container>
           <div className="text-center py-20">
             <VideoIcon className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
@@ -74,7 +74,7 @@ export default function VideoDetailPage() {
   const embedUrl = getYouTubeEmbedUrl(video.videoUrl);
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen">
+    <div className="bg-white dark:bg-transparent min-h-screen">
       {/* Back Button */}
       <section className="py-6">
         <Container>

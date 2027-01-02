@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Post } from '@/lib/types';
 import { formatDate, calculateReadTime } from '@/lib/utils';
 import { Clock, Calendar, User } from 'lucide-react';
+import { titleColorClass } from '@/lib/titleColors';
 
 interface PostHeroProps {
   post: Post;
@@ -28,7 +29,7 @@ export default function PostHero({ post }: PostHeroProps) {
       )}
 
       {/* Title */}
-      <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white text-center leading-tight max-w-4xl mx-auto">
+      <h1 className={`text-4xl md:text-5xl font-bold text-black dark:text-white text-center max-w-4xl mx-auto ${titleColorClass(post.titleColor)}`}>
         {post.title}
       </h1>
 
@@ -73,7 +74,7 @@ export default function PostHero({ post }: PostHeroProps) {
 
       {/* Featured Image */}
       {imageUrl && (
-        <div className="relative w-full aspect-[16/9] md:aspect-[2/1] rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-lg">
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[2/1] rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-lg">
           <Image
             src={imageUrl}
             alt={post.title}

@@ -64,6 +64,7 @@ export default function Button({
   const buttonClasses = cn(
     baseStyles,
     variantStyles[variant],
+    variant !== 'ghost' && 'btn-glass',
     sizeStyles[size],
     className
   );

@@ -1,11 +1,12 @@
 'use client';
 
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Container from '@/components/layout/Container';
 import PostHero from '@/components/blog/PostHero';
 import RichContent from '@/components/blog/RichContent';
-import PostGrid from '@/components/blog/PostGrid';
+import CategoryCarousel from '@/components/blog/CategoryCarousel';
 import Button from '@/components/ui/Button';
 import { Post } from '@/lib/types';
 import { postsAPI } from '@/lib/api';
@@ -27,13 +28,12 @@ export default function SinglePostPage() {
         const postData = await postsAPI.getBySlug(slug);
         setPost(postData);
 
-        // Load related posts
-        try {
-          const related = await postsAPI.getRelated(postData.id, 3);
-          setRelatedPosts(related);
-        } catch (err) {
-          console.error('Error loading related posts:', err);
-        }
+        // Related posts load in the background; the article doesn't wait for them.
+        setRelatedPosts([]);
+        postsAPI
+          .getRelated(postData.id, 10)
+          .then(setRelatedPosts)
+          .catch((err) => console.error('Error loading related posts:', err));
       } catch (err) {
         console.error('Error loading post:', err);
         setError('Post not found');
@@ -50,8 +50,7 @@ export default function SinglePostPage() {
       <div className="py-24">
         <Container>
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-black dark:border-white"></div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading article...</p>
+            <LogoLoader label="Loading article..." />
           </div>
         </Container>
       </div>
@@ -83,7 +82,7 @@ export default function SinglePostPage() {
         <Container size="wide">
           <Link
             href="/posts"
-            className="inline-flex items-center gap-2 text-gray-600 hover:text-black dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Articles
@@ -125,18 +124,18 @@ export default function SinglePostPage() {
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 md:py-24 bg-gray-50 dark:bg-gray-900">
+        <section className="py-16 md:py-24 bg-gray-50 dark:bg-transparent">
           <Container>
-            <div className="space-y-12">
+            <div className="space-y-8">
               <div className="text-center">
                 <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
                   Related Articles
                 </h2>
                 <p className="text-lg text-gray-600 dark:text-gray-400">
-                  Continue exploring similar stories
+                  More like this, and stories from other categories
                 </p>
               </div>
-              <PostGrid posts={relatedPosts} columns={3} />
+              <CategoryCarousel posts={relatedPosts} label="Related articles" />
             </div>
           </Container>
         </section>

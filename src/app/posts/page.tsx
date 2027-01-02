@@ -1,10 +1,12 @@
 'use client';
 
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import Container from '@/components/layout/Container';
 import PostGrid from '@/components/blog/PostGrid';
+import ScrollRail from '@/components/ui/ScrollRail';
 import Button from '@/components/ui/Button';
 import { Post, Category } from '@/lib/types';
 import { postsAPI, categoriesAPI } from '@/lib/api';
@@ -86,7 +88,7 @@ function PostsContent() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:from-black dark:via-gray-900 dark:to-black py-20 md:py-32 lg:py-40">
+      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:bg-none py-20 md:py-32 lg:py-40">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -107,7 +109,7 @@ function PostsContent() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
             >
               All Stories
             </motion.h1>
@@ -136,7 +138,7 @@ function PostsContent() {
       </section>
 
       {/* Posts Section */}
-      <section className="py-16 md:py-24 bg-white dark:bg-black">
+      <section className="py-16 md:py-24 bg-white dark:bg-transparent">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -145,7 +147,7 @@ function PostsContent() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
               {selectedCategory
                 ? categories.find(c => c.slug === selectedCategory)?.name || 'Latest Stories'
                 : 'Latest Stories'
@@ -167,13 +169,13 @@ function PostsContent() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <div className="flex flex-wrap gap-3">
+              <ScrollRail label="Filter by category" showPosition={false} className="gap-3 md:flex-wrap md:gap-3 md:overflow-visible">
                 <button
                   onClick={() => handleCategoryChange(null)}
-                  className={`px-6 py-3 rounded-full font-medium transition-all ${
+                  className={`whitespace-nowrap px-5 py-2.5 rounded-full font-medium transition-all ${
                     selectedCategory === null
-                      ? 'bg-black dark:bg-white text-white dark:text-black shadow-lg scale-105'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                      ? 'btn-glass btn-glass-active bg-black dark:bg-white text-white dark:text-black shadow-lg'
+                      : 'btn-glass bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
                   All Stories
@@ -182,16 +184,16 @@ function PostsContent() {
                   <button
                     key={category.id}
                     onClick={() => handleCategoryChange(category.slug)}
-                    className={`px-6 py-3 rounded-full font-medium transition-all ${
+                    className={`whitespace-nowrap px-5 py-2.5 rounded-full font-medium transition-all ${
                       selectedCategory === category.slug
-                        ? 'bg-black dark:bg-white text-white dark:text-black shadow-lg scale-105'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                        ? 'btn-glass btn-glass-active bg-black dark:bg-white text-white dark:text-black shadow-lg'
+                        : 'btn-glass bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                     }`}
                   >
                     {category.name}
                   </button>
                 ))}
-              </div>
+              </ScrollRail>
             </motion.div>
           )}
 
@@ -202,8 +204,7 @@ function PostsContent() {
               animate={{ opacity: 1 }}
               className="text-center py-20"
             >
-              <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-black dark:border-white"></div>
-              <p className="mt-6 text-gray-600 dark:text-gray-400 text-lg">Loading articles...</p>
+              <LogoLoader label="Loading articles..." />
             </motion.div>
           )}
 
@@ -258,8 +259,8 @@ function PostsContent() {
                         className={`
                           flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
                           ${page === 1 
-                            ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed' 
-                            : 'bg-white dark:bg-gray-800 text-black dark:text-white border-2 border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-105'
+                            ? 'btn-glass opacity-40 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed' 
+                            : 'btn-glass bg-white dark:bg-gray-800 text-black dark:text-white border-2 border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-105'
                           }
                         `}
                       >
@@ -291,8 +292,8 @@ function PostsContent() {
                               className={`
                                 w-12 h-12 rounded-lg font-semibold transition-all
                                 ${page === pageNum
-                                  ? 'bg-black dark:bg-white text-white dark:text-black scale-110 shadow-lg'
-                                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 hover:scale-105'
+                                  ? 'btn-glass btn-glass-active bg-black dark:bg-white text-white dark:text-black scale-110 shadow-lg'
+                                  : 'btn-glass bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 hover:scale-105'
                                 }
                               `}
                             >
@@ -308,8 +309,8 @@ function PostsContent() {
                         className={`
                           flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all
                           ${page === totalPages 
-                            ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed' 
-                            : 'bg-white dark:bg-gray-800 text-black dark:text-white border-2 border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-105'
+                            ? 'btn-glass opacity-40 bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed' 
+                            : 'btn-glass bg-white dark:bg-gray-800 text-black dark:text-white border-2 border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-105'
                           }
                         `}
                       >
@@ -356,10 +357,9 @@ export default function PostsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+        <div className="min-h-screen flex items-center justify-center bg-white dark:bg-transparent">
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-black dark:border-white"></div>
-            <p className="mt-6 text-gray-600 dark:text-gray-400 text-lg">Loading...</p>
+            <LogoLoader label="Loading..." />
           </div>
         </div>
       }

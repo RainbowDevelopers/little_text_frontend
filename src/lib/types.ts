@@ -3,6 +3,7 @@
 export interface Post {
   id: string;
   title: string;
+  titleColor?: string;
   slug: string;
   excerpt: string;
   content: string;
@@ -60,6 +61,7 @@ type BackendReference<T> = T | string | null;
 export interface BackendBlogPost {
   _id: string;
   title: string;
+  title_color?: string;
   description: string;
   content: string;
   banner_image?: string;
@@ -121,6 +123,14 @@ export interface BackendPaginationResponse {
   limit: number;
   totalPages: number;
   totalCount: number;
+}
+
+export interface HomeHero {
+  image?: string;
+  mobile_image?: string;
+  button_text?: string;
+  button_link?: string;
+  is_active: boolean;
 }
 
 export interface ContactFormData {

@@ -1,5 +1,6 @@
 'use client';
 
+import LogoLoader from '@/components/ui/LogoLoader';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -35,7 +36,7 @@ export default function PodcastsPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:from-black dark:via-gray-900 dark:to-black py-20 md:py-32 lg:py-40">
+      <section className="relative bg-gradient-to-b from-white via-gray-50 to-white dark:bg-none py-20 md:py-32 lg:py-40">
         <Container>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -56,7 +57,7 @@ export default function PodcastsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
+              className="text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
             >
               Modcrew Podcasts
             </motion.h1>
@@ -86,11 +87,10 @@ export default function PodcastsPage() {
 
       {/* Loading State */}
       {loading && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <div className="text-center py-16">
-              <div className="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-black dark:border-white"></div>
-              <p className="mt-6 text-gray-600 dark:text-gray-400 text-lg">Loading podcasts...</p>
+              <LogoLoader label="Loading podcasts..." />
             </div>
           </Container>
         </section>
@@ -98,7 +98,7 @@ export default function PodcastsPage() {
 
       {/* Error State */}
       {error && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <div className="text-center py-16">
               <p className="text-red-600 dark:text-red-400 mb-6 text-lg font-medium">{error}</p>
@@ -112,7 +112,7 @@ export default function PodcastsPage() {
 
       {/* Featured Podcast */}
       {!loading && !error && podcasts.length > 0 && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -123,7 +123,7 @@ export default function PodcastsPage() {
             >
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-4">
+                  <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
                     Featured Episode
                   </h2>
                   <p className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-400">
@@ -134,13 +134,11 @@ export default function PodcastsPage() {
 
               {/* Featured Podcast Card - Interactive */}
               <motion.div
-                whileHover={{ scale: 1.01 }}
-                transition={{ duration: 0.3 }}
                 className="relative overflow-hidden rounded-2xl cursor-pointer group"
-                onClick={() => window.location.href = `/podcasts/${podcasts[0].id}`}
+                onClick={() => window.location.href = `/podcasts/${podcasts[0].slug}`}
               >
                 {/* Background Image */}
-                <div className="relative aspect-[21/9] md:aspect-[21/8] lg:aspect-[21/7]">
+                <div className="media-banner">
                   {podcasts[0].bannerImage && (
                     <>
                       <Image
@@ -168,7 +166,7 @@ export default function PodcastsPage() {
                   </div>
 
                   {/* Content */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+                  <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-10">
                     <div className="flex items-center gap-3 mb-4">
                       <Mic className="w-6 h-6 md:w-8 md:h-8 text-white" />
                       <span className="px-3 py-1 bg-white/90 dark:bg-white text-black text-xs md:text-sm font-bold uppercase tracking-wider rounded-full">
@@ -181,7 +179,7 @@ export default function PodcastsPage() {
                       )}
                     </div>
                     
-                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 max-w-4xl group-hover:text-gray-100 transition-colors">
+                    <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3 line-clamp-3 max-w-4xl group-hover:text-gray-100 transition-colors">
                       {podcasts[0].title}
                     </h3>
                     
@@ -213,7 +211,7 @@ export default function PodcastsPage() {
 
       {/* All Podcasts Grid */}
       {!loading && !error && podcasts.length > 0 && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -222,7 +220,7 @@ export default function PodcastsPage() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-black dark:text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-4">
                 All Episodes
               </h2>
               <p className="text-base md:text-lg lg:text-xl text-gray-600 dark:text-gray-400">
@@ -259,7 +257,7 @@ export default function PodcastsPage() {
 
       {/* Empty State */}
       {!loading && !error && podcasts.length === 0 && (
-        <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <section className="py-16 md:py-24 bg-white dark:bg-transparent">
           <Container>
             <div className="text-center py-16">
               <Headphones className="w-24 h-24 text-gray-300 dark:text-gray-700 mx-auto mb-6" />

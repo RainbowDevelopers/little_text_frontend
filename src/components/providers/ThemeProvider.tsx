@@ -2,6 +2,7 @@
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import { type ThemeProviderProps } from 'next-themes';
+import { MotionConfig } from 'framer-motion';
 
 /**
  * Theme Provider Component
@@ -16,7 +17,7 @@ export default function ThemeProvider({ children, ...props }: ThemeProviderProps
       disableTransitionOnChange={false}
       {...props}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </NextThemesProvider>
   );
 }

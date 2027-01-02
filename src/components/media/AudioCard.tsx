@@ -209,7 +209,7 @@ export default function AudioCard({
             {/* Play/Pause Button */}
             <button
               onClick={togglePlay}
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-90 transition-all hover:scale-105 shadow-md flex-shrink-0"
+              className="btn-glass btn-glass-active flex items-center justify-center w-12 h-12 rounded-full bg-black dark:bg-white text-white dark:text-black hover:opacity-90 transition-all hover:scale-105 shadow-md flex-shrink-0"
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? (

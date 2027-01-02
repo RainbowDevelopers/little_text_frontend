@@ -28,7 +28,7 @@ export default function Card({
   return (
     <div
       className={cn(
-        'bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800',
+        'glass-card rounded-[20px] border border-gray-200 bg-white',
         'shadow-sm',
         hover && 'transition-all duration-300 hover:-translate-y-1 hover:shadow-md',
         paddingStyles[padding],

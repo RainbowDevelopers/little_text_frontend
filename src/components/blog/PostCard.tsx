@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { titleColorClass } from '@/lib/titleColors';
 import { Post } from '@/lib/types';
 import { formatDate, calculateReadTime } from '@/lib/utils';
 import Card from '@/components/ui/Card';
@@ -27,19 +27,13 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
   const isExploreVariant = variant === 'explore';
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-      whileHover={{ y: -8 }}
-    >
-      <Link href={`/posts/${post.slug}`} className="block group">
+    <div className="h-full">
+      <Link href={`/posts/${post.slug}`} className="group block h-full">
         {isExploreVariant ? (
           // Explore variant - Separate image and title, no card
           <div className="space-y-4">
             {/* Image - Standalone with rounded corners */}
-            <div className="relative aspect-video bg-gray-200 dark:bg-gray-800 overflow-hidden rounded-xl shadow-md group-hover:shadow-xl transition-shadow">
+            <div className="relative aspect-video bg-gray-200 dark:bg-gray-800 overflow-hidden rounded-[20px] shadow-md group-hover:shadow-xl transition-shadow">
               <Image
                 src={imageUrl}
                 alt={post.title}
@@ -51,7 +45,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
             </div>
             
             {/* Title - Centered below image, no background */}
-            <h3 className="text-base md:text-lg font-semibold text-black dark:text-white text-center line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors px-2">
+            <h3 className={`text-lg font-semibold text-black dark:text-white text-center line-clamp-2 transition-colors px-2 ${titleColorClass(post.titleColor)}`}>
               {post.title}
             </h3>
           </div>
@@ -71,7 +65,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
             </div>
 
             {/* Content - Condensed for Heroes, Full for Default */}
-            <div className={isHeroVariant ? 'p-4' : 'p-6'}>
+            <div className={isHeroVariant ? 'p-4' : 'p-5 md:p-6'}>
               {/* Category */}
               {post.category && (
                 <span className="inline-block text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-2">
@@ -80,7 +74,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
               )}
 
               {/* Title - Different sizes for each variant */}
-              <h3 className={`${isHeroVariant ? 'text-lg md:text-xl' : 'text-xl md:text-2xl'} font-semibold text-black dark:text-white mb-2 line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors`}>
+              <h3 className={`${isHeroVariant ? 'text-lg' : 'text-xl'} font-semibold text-black dark:text-white mb-2 line-clamp-2 group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors ${titleColorClass(post.titleColor)}`}>
                 {post.title}
               </h3>
 
@@ -98,7 +92,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
               )}
 
               {/* Metadata - Compact for Heroes */}
-              <div className={`flex items-center gap-3 ${isHeroVariant ? 'text-xs' : 'text-sm'} text-gray-500 dark:text-gray-500`}>
+              <div className={`flex flex-wrap items-center gap-3 ${isHeroVariant ? 'text-xs' : 'text-sm'} text-gray-500 dark:text-gray-500`}>
                 <div className="flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5" />
                   <time dateTime={post.publishedAt}>
@@ -116,6 +110,6 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
           </Card>
         )}
       </Link>
-    </motion.div>
+    </div>
   );
 }

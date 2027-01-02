@@ -12,7 +12,8 @@ import {
   BackendCategory,
   BackendPodcast,
   BackendVideo,
-  BackendPaginationResponse
+  BackendPaginationResponse,
+  HomeHero
 } from './types';
 
 const API_BASE = typeof window === 'undefined'
@@ -72,6 +73,7 @@ function transformBlogPost(backendPost: BackendBlogPost): Post {
   return {
     id: backendPost._id,
     title: backendPost.title,
+    titleColor: backendPost.title_color,
     slug: generateSlug(backendPost.title) || backendPost._id, // Fallback to ID if slug is empty
     excerpt: backendPost.description,
     content: backendPost.content,
@@ -170,46 +172,10 @@ export const postsAPI = {
     return transformBlogPost(fullPostResponse.data);
   },
 
-  // Get related posts
-  getRelated: async (postId: string, limit = 3): Promise<Post[]> => {
-    try {
-      // Since /posts/:id/related doesn't exist, fetch posts from same category
-      // First get the post to find its category
-      const postResponse = await fetchAPI<{ data: BackendBlogPost }>(`/blog/${postId}`);
-      const post = transformBlogPost(postResponse.data);
-      
-      if (!post.category) {
-        // If no category, return recent posts
-        const response = await fetchAPI<{ 
-          data: { 
-            data: BackendBlogPost[]; 
-          } 
-        }>(`/blog?limit=${limit + 1}`);
-        
-        return response.data.data
-          .filter(p => p._id !== postId)
-          .slice(0, limit)
-          .map(transformBlogPost);
-      }
-      
-      // Get posts from same category
-      const response = await fetchAPI<{ 
-        data: { 
-          data: BackendBlogPost[]; 
-        } 
-      }>(`/blog?limit=${limit + 1}`);
-      
-      return response.data.data
-        .filter(p => p._id !== postId &&
-          typeof p.category_id === 'object' &&
-          p.category_id !== null &&
-          p.category_id._id === post.category?.id)
-        .slice(0, limit)
-        .map(transformBlogPost);
-    } catch (error) {
-      console.error('Error fetching related posts:', error);
-      return [];
-    }
+  // Related articles: same category first, then other categories
+  getRelated: async (postId: string, limit = 10): Promise<Post[]> => {
+    const response = await fetchAPI<{ data: BackendBlogPost[] }>(`/blog/${postId}/related?limit=${limit}`);
+    return response.data.map(transformBlogPost);
   },
 
   // Search posts
@@ -243,6 +209,16 @@ export const categoriesAPI = {
   // Get posts by category
   getBySlug: async (slug: string): Promise<Category> => {
     return fetchAPI<Category>(`/blog/category/${slug}`);
+  },
+};
+
+/**
+ * Home page banner
+ */
+export const homeHeroAPI = {
+  get: async (): Promise<HomeHero | null> => {
+    const response = await fetchAPI<{ data: HomeHero | null }>('/home-hero', { cache: 'no-store' });
+    return response.data;
   },
 };
 

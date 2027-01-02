@@ -26,6 +26,21 @@ export default function RichContent({ content }: RichContentProps) {
           color: #fff;
         }
 
+        .prose {
+          overflow-wrap: break-word;
+        }
+
+        /* A "Heading 1" typed in the editor sits below the page title. */
+        .prose h1 {
+          font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+          margin: 2.5rem 0 1rem;
+        }
+
+        /* Black picked in the editor's colour tool would vanish on a dark page. */
+        .dark .prose font[color="#000000"] {
+          color: inherit;
+        }
+
         .prose p {
           margin-bottom: 1.5rem;
           line-height: 1.8;
@@ -37,7 +52,7 @@ export default function RichContent({ content }: RichContentProps) {
         }
 
         .prose h2 {
-          font-size: 2rem;
+          font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
           font-weight: 600;
           margin-top: 3rem;
           margin-bottom: 1.5rem;
@@ -49,7 +64,7 @@ export default function RichContent({ content }: RichContentProps) {
         }
 
         .prose h3 {
-          font-size: 1.5rem;
+          font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.5rem);
           font-weight: 600;
           margin-top: 2.5rem;
           margin-bottom: 1rem;
@@ -61,7 +76,7 @@ export default function RichContent({ content }: RichContentProps) {
         }
 
         .prose h4 {
-          font-size: 1.25rem;
+          font-size: clamp(1.0625rem, 1.03rem + 0.2vw, 1.25rem);
           font-weight: 600;
           margin-top: 2rem;
           margin-bottom: 1rem;

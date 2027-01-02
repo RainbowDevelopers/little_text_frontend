@@ -1,12 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Post } from '@/lib/types';
 import { formatDate } from '@/lib/utils';
+import { titleColorClass } from '@/lib/titleColors';
+import ScrollRail from '@/components/ui/ScrollRail';
 
 interface FeaturedHeroProps {
   posts: Post[];
@@ -18,6 +20,7 @@ interface FeaturedHeroProps {
  */
 export default function FeaturedHero({ posts }: FeaturedHeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   if (!posts || posts.length === 0) return null;
 
@@ -44,10 +47,19 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
   };
 
   return (
-    <section className="relative bg-black dark:bg-black">
+    <section className="relative bg-black dark:bg-transparent">
       <div className="max-w-[1920px] mx-auto">
         {/* Main Carousel */}
-        <div className="relative aspect-[21/9] lg:aspect-[21/8] overflow-hidden group">
+        <div
+          className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9] overflow-hidden group"
+          onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null || posts.length < 2) return;
+            const moved = e.changedTouches[0].clientX - touchStartX.current;
+            if (Math.abs(moved) > 50) (moved < 0 ? handleNext : handlePrev)();
+            touchStartX.current = null;
+          }}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIndex}
@@ -72,7 +84,7 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
 
               {/* Content */}
               <div className="absolute inset-0 flex items-end">
-                <div className="w-full max-w-7xl mx-auto px-6 md:px-12 pb-12 md:pb-20 lg:pb-24">
+                <div className="w-full max-w-7xl mx-auto px-6 md:px-24 pb-14 md:pb-14 lg:pb-16">
                   <motion.div
                     initial={{ y: 30, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -81,20 +93,20 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
                   >
                     {/* Category */}
                     {activePost.category && (
-                      <span className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm text-white text-xs md:text-sm font-semibold uppercase tracking-wider rounded-full mb-4">
+                      <span className="inline-block px-4 py-2 glass-on-media text-white text-xs md:text-sm font-semibold uppercase tracking-wider rounded-full mb-4">
                         {activePost.category.name}
                       </span>
                     )}
 
                     {/* Title - Clickable */}
                     <Link href={`/posts/${activePost.slug}`}>
-                      <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight hover:text-gray-200 transition-colors cursor-pointer">
+                      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 md:mb-4 line-clamp-3 hover:text-gray-200 transition-colors cursor-pointer ${titleColorClass(activePost.titleColor, true)}`}>
                         {activePost.title}
-                      </h1>
+                      </h2>
                     </Link>
 
                     {/* Excerpt */}
-                    <p className="text-base md:text-lg lg:text-xl text-gray-200 mb-6 line-clamp-2 md:line-clamp-3">
+                    <p className="text-base md:text-lg text-gray-200 mb-4 md:mb-6 line-clamp-2">
                       {activePost.excerpt}
                     </p>
 
@@ -119,14 +131,14 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
             <>
               <button
                 onClick={handlePrev}
-                className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
+                className="glass-on-media scroll-arrow absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full hidden md:flex items-center justify-center text-white transition-all opacity-70 group-hover:opacity-100 z-10"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-6 h-6 md:w-7 md:h-7" />
               </button>
               <button
                 onClick={handleNext}
-                className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-all opacity-0 group-hover:opacity-100 z-10"
+                className="glass-on-media scroll-arrow absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full hidden md:flex items-center justify-center text-white transition-all opacity-70 group-hover:opacity-100 z-10"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-6 h-6 md:w-7 md:h-7" />
@@ -155,8 +167,8 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
 
         {/* Thumbnail Navigation */}
         {posts.length > 1 && (
-          <div className="relative bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black border-t border-gray-100 dark:border-gray-800">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-12">
+          <div className="relative bg-gradient-to-b from-gray-50 to-white dark:bg-none border-t border-gray-100 dark:border-gray-800">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10">
               {/* Section Header */}
               <div className="mb-6">
                 <p className="text-xs md:text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
@@ -164,21 +176,19 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
                 </p>
               </div>
 
-              <div className="relative">
-                {/* Scroll Container */}
-                <div className="flex gap-6 md:gap-8 overflow-x-auto scrollbar-hide scroll-smooth snap-x snap-mandatory pb-4">
-                  {posts.map((post, index) => (
+              <ScrollRail label="Featured stories" itemClassName="w-[68%] sm:w-64 lg:w-72">
+                {posts.map((post, index) => (
                     <button
                       key={post.id}
                       id={`thumbnail-${index}`}
                       onClick={() => handleThumbnailClick(index)}
-                      className="flex-shrink-0 group snap-start focus:outline-none"
+                      className="group block text-left"
                     >
                       <div className={`relative transition-all duration-500 ${
-                        index === activeIndex ? 'scale-100' : 'scale-95 opacity-50 hover:opacity-75 hover:scale-100'
+                        index === activeIndex ? 'scale-100' : 'scale-95 opacity-60 hover:opacity-90 hover:scale-100'
                       }`}>
                         {/* Card Container */}
-                        <div className="relative w-56 md:w-64 lg:w-72">
+                        <div className="relative w-full">
                           {/* Image Container */}
                           <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-4">
                             <Image
@@ -217,7 +227,7 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
                             )}
 
                             {/* Title */}
-                            <h3 className={`text-sm md:text-base font-bold line-clamp-2 leading-tight transition-colors duration-300 ${
+                            <h3 className={`text-base font-bold line-clamp-2 leading-snug transition-colors duration-300 ${titleColorClass(post.titleColor)} ${
                               index === activeIndex
                                 ? 'text-black dark:text-white'
                                 : 'text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white'
@@ -237,34 +247,8 @@ export default function FeaturedHero({ posts }: FeaturedHeroProps) {
                         </div>
                       </div>
                     </button>
-                  ))}
-                </div>
-
-                {/* Navigation Hint - Desktop */}
-                <div className="hidden lg:flex items-center justify-center gap-2 mt-8 text-xs text-gray-400 dark:text-gray-600">
-                  <div className="flex items-center gap-1">
-                    <div className="w-5 h-0.5 bg-gray-300 dark:bg-gray-700 rounded" />
-                    <span>Scroll to explore</span>
-                    <div className="w-5 h-0.5 bg-gray-300 dark:bg-gray-700 rounded" />
-                  </div>
-                </div>
-
-                {/* Scroll Progress Indicators - Mobile/Tablet */}
-                <div className="flex justify-center gap-2 mt-8 lg:hidden">
-                  {posts.map((post, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleThumbnailClick(index)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        index === activeIndex
-                          ? 'w-8 bg-black dark:bg-white'
-                          : 'w-1.5 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600'
-                      }`}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
-                </div>
-              </div>
+                ))}
+              </ScrollRail>
             </div>
           </div>
         )}
