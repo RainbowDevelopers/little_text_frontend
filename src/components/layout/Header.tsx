@@ -25,10 +25,11 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 4);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -46,6 +47,7 @@ export default function Header() {
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         'glass site-header border-b',
         isScrolled && 'shadow-sm',
+        !isScrolled && !isMobileMenuOpen && 'site-header-top',
         isMobileMenuOpen && 'site-header-open'
       )}
     >
@@ -56,7 +58,13 @@ export default function Header() {
             href="/"
             className="hover:opacity-80 transition-opacity w-32 md:w-40"
           >
-            <Logo />
+            <span className="logo-on-page">
+              <Logo />
+            </span>
+            {/* White lettering, for when the see-through header sits on the home banner. */}
+            <span className="logo-on-media">
+              <Logo themeVariant="dark" />
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
